@@ -1,0 +1,7 @@
+{
+  "base_revision": 1,
+  "observations": [
+    {"device": "SW1", "port": "p1", "peer": null}
+  ],
+  "note": "只查了一端：组不完整，整组保留现行接线并列出待补查端口"
+}

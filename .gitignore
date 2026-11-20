@@ -5,3 +5,7 @@ __pycache__/
 venv/
 *.egg-info/
 .DS_Store
+data/
+*.db
+*.db-wal
+*.db-shm

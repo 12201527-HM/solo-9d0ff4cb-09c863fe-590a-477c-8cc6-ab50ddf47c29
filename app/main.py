@@ -1,4 +1,4 @@
-"""FastAPI 入口：链路代价分批调整离线预检。"""
+"""FastAPI 入口：链路代价分批调整离线预检 + 机房端口台账。"""
 
 from __future__ import annotations
 
@@ -6,17 +6,23 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import RedirectResponse
 
 from .core import collect_nodes, is_connected, run_precheck
+from .ledger.routes import router as ledger_router
 from .models import PrecheckRequest, PrecheckResponse
 
 app = FastAPI(
-    title="链路代价分批调整离线预检",
-    version="1.0.0",
+    title="链路代价分批调整离线预检 / 端口台账",
+    version="2.0.0",
     description=(
         "提交连通路由拓扑、每条双向链路的新旧正整数代价、目标路由器与覆盖所有"
         "路由器的分批计划，逐批判断错峰切换过程中是否可能出现转发环路。"
-        "等价最短路径的所有下一跳均视为可能被选中。"
+        "等价最短路径的所有下一跳均视为可能被选中。\n\n"
+        "另提供机房端口台账：登记设备端口与初始连线，按版次提交巡检结果，"
+        "旧连线与本次上报相互牵连的端口成组校验、整组生效，支持当前接线、"
+        "历史版次与路由预检设备链路端点查询。"
     ),
 )
+
+app.include_router(ledger_router)
 
 
 @app.get("/", include_in_schema=False)

@@ -1,0 +1,10 @@
+{
+  "base_revision": 1,
+  "observations": [
+    {"device": "SW1", "port": "p1", "peer": null},
+    {"device": "SW2", "port": "p1", "peer": null},
+    {"device": "SW1", "port": "p3", "peer": {"device": "SW2", "port": "p3"}},
+    {"device": "SW2", "port": "p3", "peer": {"device": "SW1", "port": "p3"}}
+  ],
+  "note": "p1 跳线拆除、p3 新建跳线后的巡检核实"
+}

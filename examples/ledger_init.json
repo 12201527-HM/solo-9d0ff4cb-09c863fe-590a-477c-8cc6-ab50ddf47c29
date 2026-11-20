@@ -1,0 +1,11 @@
+{
+  "devices": [
+    {"device": "SW1", "ports": ["p1", "p2", "p3", "p4"]},
+    {"device": "SW2", "ports": ["p1", "p2", "p3", "p4"]}
+  ],
+  "initial_links": [
+    {"a": {"device": "SW1", "port": "p1"}, "b": {"device": "SW2", "port": "p1"}},
+    {"a": {"device": "SW1", "port": "p2"}, "b": {"device": "SW2", "port": "p2"}}
+  ],
+  "note": "跳线更换前的初始台账（版次 1）"
+}

@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 .git/
 .venv/
+data/
+*.db
+*.db-wal
+*.db-shm
